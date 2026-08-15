@@ -1,0 +1,20 @@
+# Rename to .gitignore in the bridge directory.
+# These files are credentials or machine state. Committing any of them is a
+# credential leak.
+
+token.txt
+*token*.txt
+pinned-token.txt
+.cloudflared/
+*.pem
+cert.pem
+*.json.credentials
+# cloudflared writes <tunnel-uuid>.json - that IS a credential
+????????-????-????-????-????????????.json
+
+logs/
+*.log
+*.jsonl
+*.old
+
+node_modules/

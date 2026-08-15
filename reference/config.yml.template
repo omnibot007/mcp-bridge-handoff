@@ -1,0 +1,43 @@
+# cloudflared named-tunnel config
+#
+# Location:
+#   Windows : C:\Users\<you>\.cloudflared\config.yml
+#   Linux   : ~/.cloudflared/config.yml
+#
+# Produced by `cloudflared tunnel create <name>`, which also writes the
+# credentials JSON referenced below. Verify exact subcommand syntax with
+# `cloudflared tunnel --help` before running anything.
+
+tunnel: REPLACE-WITH-TUNNEL-UUID
+credentials-file: C:\Users\YOU\.cloudflared\REPLACE-WITH-TUNNEL-UUID.json
+
+ingress:
+  # Your public hostname -> the local bridge. The bridge listens on loopback
+  # only; the tunnel is the sole path in from the internet.
+  - hostname: mcp.example.com
+    service: http://127.0.0.1:8766
+
+  # The catch-all MUST be last. Anything not matched above gets a 404.
+  - service: http_status:404
+
+# ---------------------------------------------------------------------------
+# RULES LEARNED THE HARD WAY
+#
+# 1. NEVER leave an ingress rule pointing at a port with no service on it.
+#    A routed-but-dead origin returns 502, and the moment anyone starts
+#    ANYTHING on that port it is instantly published to the public internet.
+#    Delete the rule, do not just stop the service.
+#
+# 2. The catch-all `http_status:404` must be the final entry or cloudflared
+#    will reject the config.
+#
+# 3. Use a NAMED tunnel (this file), not a quick tunnel. Quick tunnels get a
+#    random URL that changes on every restart; a remote MCP client needs a
+#    stable URL.
+#
+# 4. Optional origin tuning, only if you see connection churn:
+#      originRequest:
+#        keepAliveTimeout: 30s
+#        keepAliveConnections: 1
+#    Add it nested under the hostname entry. Do not cargo-cult it in.
+# ---------------------------------------------------------------------------

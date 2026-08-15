@@ -1,0 +1,19 @@
+# Credentials and machine state. Committing any of these is a credential leak.
+# (Originally shipped as reference/gitignore.template — copied here on init.)
+
+token.txt
+*token*.txt
+pinned-token.txt
+.cloudflared/
+*.pem
+cert.pem
+*.json.credentials
+# cloudflared writes <tunnel-uuid>.json - that IS a credential
+????????-????-????-????-????????????.json
+
+logs/
+*.log
+*.jsonl
+*.old
+
+node_modules/
